@@ -1,7 +1,7 @@
 ---
 name: token-audit
 description: "Audit how design tokens are defined: tiers, naming, alias chains, raw values, orphans, DTCG readiness. Triggers: audit my tokens, token architecture review, token health check. Not for code consuming tokens (token-compliance), theme parity (theme-audit) or Figma variables (figma-variable-audit)."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(npx style-dictionary:*), Bash(npx terrazzo:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*)
 references:
   - ../../knowledge-notes/token-architecture.md
   - ../../knowledge-notes/output-discipline.md
@@ -39,7 +39,7 @@ If `.ds-ops-config.yml` exists, follow the configuration-and-recurring knowledge
 - Parse the config at `integrations.style_dictionary.config_path`
 - Extract the full token tree with resolved references and tier structure
 - Use this as the primary token source — skip the manual "provide your token files" question
-- Run `npx style-dictionary build --config [path]` into a scratch output directory (or `npx terrazzo build`) to let the tool resolve every alias before you reason about the tree; its errors are findings with the tool named as the source
+- Run `npx --no-install style-dictionary build --config [path]` into a scratch output directory (or `npx --no-install terrazzo build`) to let the tool resolve every alias before you reason about the tree; its errors are findings with the tool named as the source
 
 **Figma variables** (`integrations.figma.enabled: true`):
 - Use the Figma MCP server to read variables from the file at `integrations.figma.file_key`
@@ -262,22 +262,8 @@ List each finding with:
 - Evidence: the token path(s) and the file and line where each is defined
 - Recommended action: Specific and actionable, naming the replacement
 
-**Remediation priority**
-Group findings into three tiers:
-1. Fix first — structural problems affecting downstream consumers
-2. Fix next — naming debt that compounds over time
-3. Address eventually — coverage gaps and nice-to-haves
-
-**Effort estimates**
-For each remediation tier, provide calibrated effort estimates with explicit assumptions and caveats:
-
-| Finding | Estimated effort | Assumptions | Confidence |
-|---|---|---|---|
-| [Finding ID] | [range, e.g. 4–8 hours] | [what this estimate assumes] | [High/Medium/Low] |
-
-Always give a range ("4–8 hours", not "6 hours"), state what it assumes, and rate confidence High / Medium / Low with what would need scoping for Low. For "Fix first" items, note that the estimate covers the token-side change only and consumer migration is extra. Over 200 tokens or more than 3 consuming apps, suggest a timeboxed spike before committing to sprint planning.
-
-The goal is estimates a project manager can defend in sprint planning, not optimistic targets that erode trust when overrun.
+**Priority and effort**
+Don't add separate priority or effort sections; they repeat the findings. Order the findings table by fix order (structural problems affecting consumers, then compounding naming debt, then coverage gaps) and add an Effort column with a range ("4–8 h"), never a single figure. Under the table, note only what would change a plan: an assumption behind a large or uncertain estimate, and that consumer migration is extra. Over 200 tokens or more than 3 consuming apps, suggest a timeboxed spike before committing to sprint planning.
 
 **Scope**
 - **Inspected:** [token files, configs, and directories actually read]
@@ -305,7 +291,7 @@ Comparing code tokens with Figma variables, and creating or renaming variables i
 
 End the report with:
 
-> **A note on context:** This audit sees your token files — it does not see the decisions behind them. Some findings may flag patterns your team chose deliberately. If any finding describes an intentional decision, let me know — I'll exclude it from future runs and learn your system's conventions. The goal is to surface problems you haven't seen yet, not to second-guess choices you've already made.
+> **A note on context:** This audit can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ## Quality checks
 

@@ -258,14 +258,14 @@ Integrations save you time by letting skills pull data automatically. Instead of
 
 **Setup:**
 
-1. Create a GitHub Personal Access Token:
-   - Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
-   - Click "Generate new token (classic)"
-   - Select scopes: `repo` and `read:org`
-   - Copy the token (it starts with `ghp_`)
+1. Create a GitHub fine-grained personal access token with read-only access:
+   - Go to GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens
+   - Click "Generate new token", set an expiry, and limit it to the repositories you want audited
+   - Under repository permissions, set Contents, Metadata and Pull requests to Read-only
+   - Copy the token (it starts with `github_pat_`)
 2. Set it as an environment variable so Claude can use it. Add this to your shell profile (e.g., `~/.zshrc` or `~/.bashrc`):
    ```bash
-   export GITHUB_TOKEN=ghp_your_token_here
+   export GITHUB_TOKEN=github_pat_your_token_here
    ```
    Then restart your terminal or run `source ~/.zshrc`.
 3. Add to `.ds-ops-config.yml`:

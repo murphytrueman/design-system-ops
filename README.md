@@ -228,6 +228,6 @@ If you found this useful, [buy me a coffee](https://buymeacoffee.com/murphytruem
 
 ## Author
 
-**Murphy Trueman** — [designsystemops.com](https://designsystemops.com) · [hello@murphytrueman.com](mailto:hello@murphytrueman.com)
+**Murphy Trueman** — [designsystemops.com](https://designsystemops.com)
 
 Built from 14 years of production design systems work. If it's in these skills, it's because it came up in real work.

@@ -1,7 +1,7 @@
 ---
 name: theme-audit
 description: "Audit theme parity: tokens missing or unchanged per theme, component tokens bypassing semantics, contrast within each theme, resolver contexts, theme-switch regressions. Triggers: dark mode audit, theme coverage, brand variant parity. For general token structure use token-audit."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(grep:*), Bash(rg:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(grep:*)
 references:
   - ../../knowledge-notes/token-architecture.md
   - ../../knowledge-notes/output-discipline.md
@@ -394,7 +394,7 @@ Each category should include:
 - **How "none found" was checked:** [e.g. the hardcoded-value search's positive control — omit if the report makes no absence claims]
 - **Assumptions:** [e.g. which tokens were treated as theme-dependent]
 
-> **A note on context:** This audit sees your token files and theme scopes — it doesn't see why some values are shared across themes. If a finding flags a token you've deliberately kept the same (a fixed brand colour, a shared shadow), tell me and I'll treat it as accepted in future runs.
+> **A note on context:** This audit can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ---
 

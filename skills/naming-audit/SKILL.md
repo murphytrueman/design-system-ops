@@ -184,7 +184,7 @@ End with the closing note below.
 
 End the report with:
 
-> **A note on context:** This audit checks naming patterns against common conventions — it does not know why a name was chosen. Some inconsistencies may be deliberate distinctions. If any finding flags a naming choice your team made intentionally, let me know — I'll learn your conventions and skip those patterns in future runs. The goal is to catch accidental inconsistency, not to override deliberate decisions.
+> **A note on context:** This audit can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: release-retrospective
 description: "Review how a shipped release, migration or deprecation went against its plan: blast radius, comms, migration, timeline, support load, each gap classed. Triggers: release retro, post-mortem, how did the deprecation go. Planning a new deprecation: deprecation-process."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(ls:*), Bash(git log:*), Bash(git tag:*), Bash(git diff:*), Bash(rg:*), Bash(grep:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(ls:*), Bash(git log:*), Bash(git tag --list:*), Bash(git diff:*), Bash(grep:*)
 references:
   - ../../knowledge-notes/component-governance.md
   - ../../knowledge-notes/output-discipline.md

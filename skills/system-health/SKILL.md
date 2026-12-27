@@ -1,7 +1,7 @@
 ---
 name: system-health
 description: "Holistic health check across tokens, components, docs, adoption, governance, AI readiness, platform maturity, with status labels and an inferred maturity stage. Triggers: how healthy is my system, health check, big picture, how do we compare with public systems. Not for one area (use its audit)."
-allowed-tools: Read, Write, Grep, Glob, WebFetch, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*)
 references:
   - ../../knowledge-notes/component-governance.md
   - ../../knowledge-notes/ai-readiness.md
@@ -301,7 +301,7 @@ End with the closing note below.
 
 End the report with:
 
-> **A note on context:** This assessment sees your system's artefacts — it does not see the history, constraints, or trade-offs behind them. Some findings may flag gaps your team has already considered and accepted. If any finding describes an intentional decision or a known limitation, let me know — I'll calibrate future assessments to your system's actual priorities rather than a generic ideal. The goal is to surface blind spots, not to question choices you've already made deliberately.
+> **A note on context:** This assessment can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ## Quality checks
 

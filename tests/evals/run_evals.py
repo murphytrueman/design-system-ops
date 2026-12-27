@@ -45,7 +45,7 @@ OUT = os.path.join(HERE, "out")
 # hand or answers without the skill at all, and the case tests nothing.
 ALLOWED_TOOLS = [
     "Skill", "Read", "Grep", "Glob",
-    "Bash(ls:*)", "Bash(cat:*)", "Bash(find:*)", "Bash(grep:*)", "Bash(rg:*)",
+    "Bash(ls:*)", "Bash(cat:*)", "Bash(find:*)", "Bash(grep:*)",
     "Bash(wc:*)", "Bash(head:*)", "Bash(git log:*)", "Bash(git ls-files:*)",
 ]
 

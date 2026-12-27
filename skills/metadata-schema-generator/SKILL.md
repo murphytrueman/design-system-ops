@@ -1,7 +1,7 @@
 ---
 name: metadata-schema-generator
 description: "Generate per-component JSON metadata files (.ai/metadata/) from source: props, behaviour, composition, a11y contract, prohibited prop combinations. Triggers: component metadata schema, machine-readable component JSON, manifest for MCP/codegen. Prose for Figma: use ai-component-description."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(npx react-docgen-typescript:*), Bash(npx custom-elements-manifest:*), Bash(npx vue-component-meta:*), Bash(npx ajv:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*)
 references:
   - ../../knowledge-notes/ai-readiness.md
   - ../../knowledge-notes/component-bestiary-reference.md
@@ -59,7 +59,7 @@ If `.ds-ops-config.yml` exists, follow the configuration-and-recurring knowledge
 **Source** (always attempted, with the tool that fits):
 - **React with TypeScript:** `react-docgen-typescript` gives name, type, required, default and description per prop; hand-read only what it can't resolve (complex generics), and say so
 - **Vue:** `vue-component-meta`
-- **Web Components:** the Custom Elements Manifest (`npx custom-elements-manifest analyze`, or an existing `custom-elements.json`)
+- **Web Components:** the Custom Elements Manifest (`npx --no-install custom-elements-manifest analyze`, or an existing `custom-elements.json`)
 - **Anything else:** read the interfaces, PropTypes and JSDoc by hand, and note under Scope that extraction was manual
 
 ---
@@ -417,7 +417,7 @@ Run validation checks on the generated schemas:
 
 **Structural validation:**
 - Every schema is valid JSON
-- Every schema conforms to `schema.json`: run `npx ajv validate -s .ai/metadata/schema.json -d ".ai/metadata/*.metadata.json"` (ajv-cli) and report its output. If ajv isn't available and can't be installed, say validation wasn't run; don't report the files as valid
+- Every schema conforms to `schema.json`: run `npx --no-install ajv validate -s .ai/metadata/schema.json -d ".ai/metadata/*.metadata.json"` (ajv-cli) and report its output. If ajv isn't available and can't be installed, say validation wasn't run; don't report the files as valid
 - Every `behaviour`, `composition` and `accessibility` block, and every prohibited combination, has a `provenance` value
 - Every prop in the TypeScript interface appears in the schema (no missing props)
 - Every enum value listed in the schema exists in the TypeScript type (no phantom values)
