@@ -79,4 +79,4 @@ Be decent. Assume good intent. Give constructive feedback. This is a project for
 
 ## Questions?
 
-Open an issue or reach out at [hello@murphytrueman.com](mailto:hello@murphytrueman.com).
+Open an issue.

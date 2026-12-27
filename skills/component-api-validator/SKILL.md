@@ -1,7 +1,7 @@
 ---
 name: component-api-validator
 description: "Audit prop APIs across a component library: naming consistency, boolean/default patterns, type coverage, exported types, breaking changes between versions. Trigger: component API audit, are our props consistent, prop naming review. For semver calls use version-bump-advisor."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(npm pack:*), Bash(npx react-docgen-typescript:*), Bash(npx custom-elements-manifest:*), Bash(npx vue-component-meta:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*)
 references:
   - ../../knowledge-notes/design-to-code-contract.md
   - ../../knowledge-notes/component-governance.md
@@ -67,9 +67,9 @@ For each component in the source path:
 
 1. **Identify exported components** — components that are part of the public API (exported from index files or package entry points)
 2. **Extract props/attributes with the tool that fits, and hand-parse only when none does.** Tool output is complete and consistent; a hand read of forty interfaces is neither.
-   - **React with TypeScript:** `react-docgen-typescript` (`npx react-docgen-typescript` or its API) gives name, type, required, default and description per prop from the interfaces. Storybook `argTypes` (from `integrations.storybook`) are the same data if the docs addon is set up.
+   - **React with TypeScript:** `react-docgen-typescript` (`npx --no-install react-docgen-typescript` or its API) gives name, type, required, default and description per prop from the interfaces. Storybook `argTypes` (from `integrations.storybook`) are the same data if the docs addon is set up.
    - **Vue:** `vue-component-meta` for `<script setup>` and `defineProps`; fall back to reading `defineProps` by hand.
-   - **Web Components:** the Custom Elements Manifest (`npx custom-elements-manifest analyze`, or an existing `custom-elements.json`) lists attributes, properties, events, slots and CSS custom properties; it is the standard, so read it rather than re-deriving it.
+   - **Web Components:** the Custom Elements Manifest (`npx --no-install custom-elements-manifest analyze`, or an existing `custom-elements.json`) lists attributes, properties, events, slots and CSS custom properties; it is the standard, so read it rather than re-deriving it.
    - **Svelte:** exported `let` declarations, events, slots (read by hand; note that in the Scope block).
    - **Untyped or PropTypes-only React:** read PropTypes and JSDoc; record every prop with no type as untyped.
 3. **For each prop, capture:**

@@ -1,7 +1,7 @@
 ---
 name: component-audit
 description: "Deep audit of a component library: inventory, usage, duplication, complexity, coverage gaps. Triggers: audit my components, unused components, what components do I have, assess my library. Not for a whole-system view (system-health) or AI index files (codebase-index)."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
 references:
   - ../../knowledge-notes/component-governance.md
   - ../../knowledge-notes/component-bestiary-reference.md
@@ -350,7 +350,7 @@ End with the closing note below.
 
 End the report with:
 
-> **A note on context:** This audit sees your component library — it does not see the product decisions, team constraints, or historical context behind it. Some findings may flag patterns your team chose deliberately. If any finding describes an intentional decision, let me know — I'll exclude it from future runs and learn your system's conventions. The goal is to surface problems you haven't seen yet, not to second-guess choices you've already made.
+> **A note on context:** This audit can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ---
 

@@ -349,7 +349,7 @@ If the Figma Console MCP from Southleft is connected (check for `figma_rename_va
 
 End the report with:
 
-> **A note on context:** This audit compares Figma variables against structural best practices — it does not see why variables were structured the way they are. Some findings may flag deliberate choices. If any finding describes an intentional decision, let me know — I'll calibrate future audits to your team's conventions. The goal is to surface problems, not to second-guess decisions you've already made.
+> **A note on context:** This audit can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ---
 

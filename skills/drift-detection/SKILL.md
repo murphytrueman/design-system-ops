@@ -1,7 +1,7 @@
 ---
 name: drift-detection
 description: "Finds where consuming code has drifted from what the design system intended: local re-implementations, token overrides, forked patterns, classified by cause. Use it whenever someone asks where a codebase, product or team has drifted or gone off-system. One component vs spec: design-to-code-check."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(diff:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(diff:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
 references:
   - ../../knowledge-notes/token-architecture.md
   - ../../knowledge-notes/design-to-code-contract.md
@@ -284,7 +284,7 @@ If the Figma Console MCP from Southleft is connected (check for `figma_capture_s
 
 End the report with:
 
-> **A note on context:** This analysis identifies where implementations differ from the system — it cannot always tell why. The classification system (intentional, accidental, version lag, misunderstanding, system gap) is a starting point. If any instance is misclassified, let me know — your corrections make future drift checks more accurate. The goal is to distinguish the drift that needs fixing from the drift that needs documenting.
+> **A note on context:** This analysis can't see the decisions behind what it found. If something flagged is deliberate, say so and future runs will skip it.
 
 ---
 

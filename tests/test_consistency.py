@@ -112,9 +112,9 @@ PLUGIN_ROOT_PATH = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\s)`,\"']*)")
 SHELL = ("git log", "git blame", "git ls-files", "git diff", "git show", "git rev-parse",
          "npx", "npm view", "npm pack", "rg", "gh api", "jq")
 
-# Left to prompt the user on purpose: `gh api` can write to GitHub with the
-# user's credentials, so pre-approving it would approve writes too.
-PROMPT_BY_DESIGN = ("gh api",)
+# Left for the user to approve on purpose: these can write or run project code.
+# TestAllowedTools checks the same from the other side.
+PROMPT_BY_DESIGN = ("gh api", "rg", "npm pack", "npx")
 
 # How agents name the skills they chain.
 CHAINED = [

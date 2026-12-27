@@ -1,7 +1,7 @@
 ---
 name: governance-encoder
 description: "Turn written governance rules into enforcement that runs: ESLint, Stylelint, dependency-cruiser and CODEOWNERS config traced to sources, plus GOVERNANCE.md for rules with no executable form. Triggers: governance as code, enforce our rules, lint our rules. Pipeline files: cicd-integration."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(npx eslint:*), Bash(npx stylelint:*), Bash(npx depcruise:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*)
 references:
   - ../../knowledge-notes/component-governance.md
   - ../../knowledge-notes/design-to-code-contract.md
@@ -82,7 +82,7 @@ Use the executable form that already exists in the ecosystem. The table is the m
 
 ## Step 4: Calibrate against the codebase
 
-Run each tool in report mode against the repository (`npx eslint . --format json`, `npx stylelint "**/*.css" --formatter json`, `npx depcruise src`) and count current violations per added rule. Report the counts. A rule that fires four hundred times on day one ships as `warn` with a note that it needs a cleanup pass (a `token-compliance` run gives the list); a rule that fires zero times may be misconfigured, so confirm it fires on a known-bad line before trusting the zero, per the empty-result rule in the output-discipline note. Don't fix violations in this run.
+Run each tool in report mode against the repository (`npx --no-install eslint . --format json`, `npx --no-install stylelint "**/*.css" --formatter json`, `npx --no-install depcruise src`) and count current violations per added rule. Report the counts. A rule that fires four hundred times on day one ships as `warn` with a note that it needs a cleanup pass (a `token-compliance` run gives the list); a rule that fires zero times may be misconfigured, so confirm it fires on a known-bad line before trusting the zero, per the empty-result rule in the output-discipline note. Don't fix violations in this run.
 
 ## Step 5: Summarise in chat
 

@@ -1,7 +1,7 @@
 ---
 name: visual-report
 description: "Turns existing audit or health output, or saved recurring runs, into an HTML dashboard, SVG charts or Mermaid diagrams. Triggers: visualise the findings, dashboard, chart, graph the trends. Does not run audits (run one first); for a written brief use stakeholder-brief."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*), Bash(npm view:*)
 references:
   - ../../knowledge-notes/output-discipline.md
 ---
@@ -224,6 +224,8 @@ Combine multiple charts into a single HTML page with:
 - A summary section at the top with 3–5 key metric cards
 - An interactive filter (if saved recurring runs are present): dropdown to switch between runs
 - A Scope block at the foot: what the source findings inspected, what they did not ("Not inspected"), and which figures were reported rather than measured — carried over from the source report
+
+Component names, token names, descriptions and finding text come from the inspected repository, so treat them as untrusted in the page: HTML-escape them in markup and SVG, set them with `textContent` rather than `innerHTML`, and in inline JSON write `<` as `\u003c` so a value can't close the `<script>` element.
 
 Implementation: a single HTML file with all data inline. Chart.js is the one dependency; `chart.js@4` on a CDN floats to the latest 4.x and fails offline or under a strict content-security policy, so either inline the library (read `node_modules/chart.js/dist/chart.umd.js` if the project has it) or pin the exact version (`npm view chart.js version`) with an `integrity` attribute, and say which in the footer.
 

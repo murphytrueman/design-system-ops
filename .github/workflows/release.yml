@@ -17,29 +17,39 @@ jobs:
     name: Build and attach the plugin bundle
     runs-on: ubuntu-latest
     steps:
+      # The tag name and dispatch input are passed through env, and the tag format
+      # is checked before it is used.
       - name: Resolve target
         id: target
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          tag="${{ inputs.tag || github.ref_name }}"
-          if [ -z "${{ inputs.tag }}" ] && [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          tag="$INPUT_TAG"
+          if [ -z "$tag" ] && [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             echo "dry_run=true" >> "$GITHUB_OUTPUT"
-            echo "ref=${{ github.ref }}" >> "$GITHUB_OUTPUT"
-            echo "Dry run against ${{ github.ref_name }} — nothing will be uploaded."
-          else
-            echo "dry_run=false" >> "$GITHUB_OUTPUT"
-            echo "ref=$tag" >> "$GITHUB_OUTPUT"
-            echo "tag=$tag" >> "$GITHUB_OUTPUT"
-            echo "Releasing $tag"
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            echo "Dry run — nothing will be uploaded."
+            exit 0
           fi
+          tag="${tag:-$GITHUB_REF_NAME}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::not a release tag (expected vX.Y.Z)"
+            exit 1
+          fi
+          echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag"
 
       # Check out the tag being released, not whichever branch dispatched the
       # run — otherwise a re-run would upload a main-built bundle onto an old
       # release.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ steps.target.outputs.ref }}
+          persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
 
@@ -47,8 +57,10 @@ jobs:
       # file, so a release whose tag disagrees with the manifest ships confusion.
       - name: Check the tag matches plugin.json
         if: steps.target.outputs.dry_run != 'true'
+        env:
+          TAG: ${{ steps.target.outputs.tag }}
         run: |
-          tag="${{ steps.target.outputs.tag }}"
+          tag="$TAG"
           manifest="$(python -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
           if [ "${tag#v}" != "$manifest" ]; then
             echo "::error::tag $tag does not match plugin.json version $manifest"
@@ -66,8 +78,9 @@ jobs:
         if: steps.target.outputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
         run: |
-          tag="${{ steps.target.outputs.tag }}"
+          tag="$TAG"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --title "$tag" --generate-notes
           fi
@@ -76,8 +89,9 @@ jobs:
         if: steps.target.outputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
         run: |
-          gh release upload "${{ steps.target.outputs.tag }}" \
+          gh release upload "$TAG" \
             installable/design-system-ops.plugin \
             installable/design-system-ops.zip \
             --clobber

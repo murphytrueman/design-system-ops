@@ -5,6 +5,7 @@ contribution from drifting back. Each check is probed with a known-bad
 input so it can't pass vacuously.
 """
 
+import os
 import re
 import unittest
 
@@ -40,6 +41,33 @@ class TestAllowedTools(unittest.TestCase):
                     data.get("allowed-tools", "").strip(),
                     "no allowed-tools: the skill can't run its own commands headlessly",
                 )
+
+
+    def test_nothing_that_runs_code_or_writes_is_pre_approved(self):
+        # Skills pre-approve reading, searching and writing files. Running
+        # project tools is left for the user to approve.
+        safe = re.compile(
+            r"Read|Write|Grep|Glob|Bash\((cat|head|tail|ls|wc|find|grep|diff|git log|git diff"
+            r"|git blame|git ls-files|git rev-parse|git tag --list|npm view"
+            r"|npx --no-install tsc --noEmit):\*\)"
+        )
+        for path in dsops.skill_files() + dsops.agent_files() + dsops.command_files():
+            data = dsops.load_document(path)[0]
+            for tool in filter(None, data.get("allowed-tools", "").split(", ")):
+                with self.subTest(file=dsops.rel(path), tool=tool):
+                    self.assertRegex(tool, safe.pattern.join(("^(?:", ")$")))
+
+    def test_npx_never_downloads(self):
+        # Use only the tools installed in the project. `npx skills install` is
+        # mentioned in the install self-check, so it's allowed.
+        bare = re.compile(r"\bnpx (?!--no-install\b|skills\b)[a-z@\[]")
+        notes = [
+            os.path.join(dsops.KNOWLEDGE_DIR, name)
+            for name in sorted(os.listdir(dsops.KNOWLEDGE_DIR))
+        ]
+        for path in dsops.skill_files() + dsops.agent_files() + dsops.command_files() + notes:
+            with self.subTest(file=dsops.rel(path)):
+                self.assertIsNone(bare.search(dsops.read_text(path)))
 
 
 class TestOutputDiscipline(unittest.TestCase):

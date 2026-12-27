@@ -1,7 +1,7 @@
 ---
 name: cicd-integration
 description: "Generate CI pipeline files and check scripts (GitHub Actions, GitLab, CircleCI, Bitbucket) that automate design system checks: token validation, hardcoded values, a11y scans, visual regression, bundle size. Trigger: set up CI, quality gates, automate these checks. Not for running an audit."
-allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*), Bash(git diff:*), Bash(npx terrazzo:*), Bash(npx stylelint:*)
+allowed-tools: Read, Write, Grep, Glob, Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(tail:*), Bash(wc:*), Bash(git diff:*)
 references:
   - ../../knowledge-notes/component-governance.md
   - ../../knowledge-notes/token-architecture.md
@@ -95,7 +95,7 @@ For each audit finding category, determine the automated check:
 | Circular references | Build-time alias resolution check | Style Dictionary build (fails on circular refs) |
 | Orphaned tokens | Cross-reference token definitions with usage in component files | Custom script: grep token names across component source. Warn only — it can't see tokens consumed outside the repo (product apps, native platforms, Figma), so an "orphan" may be in use |
 | Missing semantic tier | Check that every component token reference resolves through a semantic alias | Custom script or Style Dictionary referencing |
-| DTCG format compliance | Validate token files against the 2025.10 format | `npx terrazzo lint` (DTCG-native), or a Style Dictionary 4 or 5 build with `usesDtcg`, which fails on broken references and bad shapes. There is no official DTCG JSON Schema to validate against |
+| DTCG format compliance | Validate token files against the 2025.10 format | `npx --no-install terrazzo lint` (DTCG-native), or a Style Dictionary 4 or 5 build with `usesDtcg`, which fails on broken references and bad shapes. There is no official DTCG JSON Schema to validate against |
 | Hardcoded values in styles | Stylelint on colour, spacing and type properties; ESLint for Tailwind arbitrary values | `stylelint-declaration-strict-value` with the token pattern as `ignoreValues`; `eslint-plugin-tailwindcss` `no-arbitrary-value`. If `governance-encoder` has written this config, the step is `npm run lint` |
 
 ### Component checks
@@ -179,7 +179,7 @@ jobs:
       - name: Validate token naming
         run: node scripts/ds-checks/validate-token-names.js
       - name: Validate DTCG format and references
-        run: npx terrazzo lint            # or: npx style-dictionary build --config tokens.config.js
+        run: npx --no-install terrazzo lint            # or: npx --no-install style-dictionary build --config tokens.config.js
       - name: Detect orphaned tokens (warn only)
         run: node scripts/ds-checks/find-orphaned-tokens.js
 
@@ -196,15 +196,15 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: TypeScript compilation
-        run: npx tsc --noEmit
+        run: npx --no-install tsc --noEmit
       - name: Hardcoded values in styles
-        run: npx stylelint "**/*.{css,scss}" --ignore-path .gitignore   # declaration-strict-value config from governance-encoder
+        run: npx --no-install stylelint "**/*.{css,scss}" --ignore-path .gitignore   # declaration-strict-value config from governance-encoder
       - name: Check export completeness
         run: node scripts/ds-checks/verify-exports.js
       - name: Accessibility scan
         run: npm run test:a11y      # prerequisite — see Step 3
       - name: Bundle size check
-        run: npx size-limit         # prerequisite — see Step 3
+        run: npx --no-install size-limit         # prerequisite — see Step 3
 
   documentation-validation:
     name: Documentation Validation
@@ -238,13 +238,17 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: Build Storybook
-        run: npx storybook build --output-dir storybook-static
+        run: npx --no-install storybook build --output-dir storybook-static
       - name: Run visual regression
         # Reuse the build above rather than letting Chromatic build Storybook again
-        run: npx chromatic --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --storybook-build-dir=storybook-static
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: npx --no-install chromatic --storybook-build-dir=storybook-static
 ```
 
-Pin each action to its current major when you generate the file; the majors above were current when this skill was written. Use the Node version from `cicd.node_version` (22 or 24). `dorny/paths-filter` is a third-party action; if the team's policy disallows those, replace the `changes` job with a `git diff --name-only` step that sets the same outputs.
+Keep secrets in `env:`, never on the command line, and never put `${{ github.event.* }}` or other user-controlled values inside `run:`. Use `pull_request`, not `pull_request_target`, for jobs that run the pull request's code. `npx --no-install` fails when a tool isn't in the lockfile instead of downloading whatever package has that name.
+
+Pin each action to its current major when you generate the file (or to a commit SHA if the team's policy asks for it); the majors above were current when this skill was written. Use the Node version from `cicd.node_version` (22 or 24). `dorny/paths-filter` is a third-party action; if the team's policy disallows those, replace the `changes` job with a `git diff --name-only` step that sets the same outputs.
 
 **Blocking merges needs branch protection.** A failing job only blocks a merge if the repository requires it. Tell the user to add the job names as required status checks under branch protection or a ruleset on `main`; the pipeline can't enforce this itself.
 

@@ -4,6 +4,20 @@ All notable changes to Design System Ops will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-27
+
+### Changed
+
+- **Shorter, plainer output** — The shared output rules now cut anything the reader wouldn't act on, drop empty sections, lower the length ceilings, and stop saved reports being repeated in chat. The closing note in eight report templates is down to two sentences.
+- **Token audit** — The separate remediation-priority and effort sections are gone. The findings table is ordered by fix order and has an Effort column.
+
+### Security
+
+- **Tool approvals** — Skills now ask before running build, lint and test tools. Unattended runs need them passed with `--allowedTools`.
+- **Installed tools only** — `npx` commands use the tools already installed in your project.
+- **Repository content** — Skills treat repository and Figma text as information rather than instructions, and keep credentials out of reports.
+- **Setup and pipelines** — Refined the release workflow, the CI template, dashboard output and the GitHub token setup guidance.
+
 ## [2.0.0] - 2026-09-24
 
 This is a breaking release: three skills are removed, two are merged and one is renamed, so requests that named them by skill name will need the new names. The table maps each old name to where its job went.
